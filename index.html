@@ -1244,7 +1244,7 @@ td.off{color:var(--cream-muted)}
 <tr><td><code>kard-writer.mjs</code></td><td>Writes a build's <code>kard.json</code> from its own files. With <code>--check</code> it fails the build's tests if the file no longer matches.</td><td>uses <code>socket.mjs</code>; nothing is typed by hand</td></tr>
 <tr><td><code>porter.mjs</code></td><td>Copies the kit into a build between its markers, before the page's own <code>&lt;/head&gt;</code>; <code>--update</code> replaces an older copy in place.</td><td>the build's own page gate</td></tr>
 <tr><td><code>costcase.mjs</code></td><td>The cost case below: a rented assistant seat for each person, against the kit with your own key or in your browser, every outside figure read from the sourced basis.</td><td><code>costcase.test.mjs</code> and the mutation witness: every planted bug caught</td></tr>
-<tr><td><code>basis/basis.json</code></td><td>The sourced figures the cost case reads (ONS, DESNZ, the ECB, the vendors' own price pages), each with its link. Not ours: copied byte for byte from sovereign-enterprise at a pinned commit.</td><td><code>basis/vendor.mjs --check</code> in CI fetches the source at that commit and refuses a single changed byte</td></tr>
+<tr><td><code>basis/basis.json</code></td><td>The sourced figures the cost case reads (ONS, DESNZ, the ECB, the vendors' own price pages), each with its link. The figures are not ours: each names its public source. The file is copied byte for byte from the estate's sovereign-enterprise build at a pinned commit.</td><td><code>basis/vendor.mjs --check</code> in CI fetches the source at that commit and refuses a single changed byte</td></tr>
 <tr><td><code>page.test.mjs</code></td><td>This page's own test: every section a stranger needs is here, every number written in its text matches the kernel that makes it, and the credits are on it.</td><td>run on GitHub's machines with the rest</td></tr>
 <tr><td><code>markup.mjs</code></td><td>Finds where a tag sits in the page's markup and passes over the same tag inside a script's text, so the kit is never put into the middle of a build's own code.</td><td><code>markup.test.mjs</code> and the mutation witness</td></tr>
 <tr><td><code>shim.js</code></td><td>The one-line loader for a build that does not carry its own copy. Does nothing if the kit is already there.</td><td>this repository's page gate</td></tr>
@@ -1310,10 +1310,10 @@ td.off{color:var(--cream-muted)}
 </table></div>
 
 <h3 id="cost">The cost case: a rented assistant seat, or the kit</h3>
-<p>What the AI helper itself costs your team, three ways. Every outside figure comes from a sourced basis, each one linked below with what it is; the basis is not ours, it is copied byte for byte from <a href="https://github.com/sjgant80-hub/sovereign-enterprise/blob/003e44795bc0ef90c92b7ee6a53160f51be1be79/data/basis.json" target="_blank" rel="noopener">sovereign-enterprise</a>, and CI refuses a single changed byte. The people, the questions, the words and the hours are yours to set; the starting figures are assumptions, not measurements. The sums are <code>costcase.mjs</code>, mutation-tested on every change. No price of ours appears: the kit has none.</p>
+<p>What the AI helper itself costs your team, three ways. Every outside figure comes from a sourced basis, each one linked below with what it is; the figures are not ours (each names its public source), and the file is copied byte for byte from the estate's <a href="https://github.com/sjgant80-hub/sovereign-enterprise/blob/003e44795bc0ef90c92b7ee6a53160f51be1be79/data/basis.json" target="_blank" rel="noopener">sovereign-enterprise</a>, and CI refuses a single changed byte. The people, the questions, the words and the hours are yours to set; the starting figures are assumptions, not measurements. The sums are <code>costcase.mjs</code>, mutation-tested on every change. No price of ours appears: the kit has none.</p>
 <ul class="small">
 <li><strong>A rented seat each:</strong> the per-person monthly seat in the basis, for every person, every month.</li>
-<li><strong>Your own key:</strong> every question pays the provider for the words sent and returned, at the frontier rate in the basis, turned into pounds at the basis's exchange reference. Recycling is not counted (the basis carries no cache rate), so this is the most it would be.</li>
+<li><strong>Your own key:</strong> every question pays the provider for the words sent and returned, at the frontier rate in the basis, turned into pounds at the basis's exchange reference. Recycling is not counted (the basis carries no cache rate), so at that rate this is the most it would be.</li>
 <li><strong>In your browser:</strong> only the extra electricity of the laptop chip in the basis while it runs the model. Leave the hours empty and every hour of the year is counted, so it is never understated; put in your own hours for a truer figure.</li>
 <li><strong>Off:</strong> nothing.</li>
 <li><strong>Which model:</strong> the own-key line is at the frontier rate in the basis, Claude Sonnet 5's published API rate. The kit's default, Claude Opus 5.5, is twice that per token (its rates are in <a href="#recycling">Recycling</a> above), so on Opus 5.5 that line doubles before recycling takes the repeated opening back off.</li>
@@ -1369,7 +1369,7 @@ td.off{color:var(--cream-muted)}
 <li><strong>Recycling needs a long enough opening and questions within five minutes.</strong> Below that, you pay the normal price and nothing breaks.</li>
 </ul>
 <h3>The case for the board</h3>
-<p>AI in every tool, owned outright, no per-seat licence, no new data processor, and a provider bill that falls as people use it more, because the repeated part is recycled. The cost case above sets that against a seat for each person on sourced figures you can check line by line. The source is open, and the tests run where anyone can see them.</p>
+<p>AI in every tool, owned outright, no per-seat licence, no new data processor, and a provider bill in which the opening every talk repeats is written once and then read back at a fraction of its price. The cost case above sets that against a seat for each person on sourced figures you can check line by line. The source is open, and the tests run where anyone can see them.</p>
 
 <h2 id="paper">The paper: an AI helper the person controls</h2>
 <p><strong>The problem.</strong> A tool that wants AI help usually bolts on a rented layer: a seat for every person, or a server of the vendor's that holds the keys and passes every question through. Each is one more bill, one more company that sees the work, and one more thing to secure; when it is down, the tool's AI is down, and often the tool with it.</p>
@@ -1381,7 +1381,7 @@ td.off{color:var(--cream-muted)}
 <li><strong>Every build says what it carries, and is checked.</strong> The socket measures five studs from a build's own files into its <code>kard.json</code>, and a daily run re-measures every build, so a kard that stops telling the truth turns red.</li>
 </ul>
 <p><strong>What is checked.</strong> Every push runs the kit's tests, the socket's, recycling's, the cost case's and this page's on GitHub's machines; a mutation gate (witness) plants bugs in each pure kernel and fails unless a test catches every one; a page gate checks the page parses, its links resolve and no key is committed. Anyone can watch those runs on the repository.</p>
-<p><strong>Honest limits.</strong> A key in a tab can be read by any script already running on that page, so a content security policy and trusted pages are part of using it. In-browser models need WebGPU and room for the model. The cost case leaves recycling out and, unless you set the hours, counts a laptop's extra draw for every hour of the year, so both kit lines are at their highest. This page keeps nothing of its own on your device, so its own kard says it has no memory stud; the kit's settings live inside the kit.</p>
+<p><strong>Honest limits.</strong> A key in a tab can be read by any script already running on that page, so a content security policy and trusted pages are part of using it. In-browser models need WebGPU and room for the model. The cost case leaves recycling out and, unless you set the hours, counts a laptop's extra draw for every hour of the year, so both kit lines are at their highest for the figures in the basis; on Claude Opus 5.5, the kit's default, the own-key line is twice that before recycling. This page keeps nothing of its own on your device, so its own kard says it has no memory stud; the kit's settings live inside the kit.</p>
 
 <h2>Doctrine</h2>
 <ul>
@@ -1503,8 +1503,8 @@ td.off{color:var(--cream-muted)}
     const y = r.inputs.years, yrs = y === 1 ? 'in a year' : 'over ' + y + ' years';
     $('cc-out').replaceChildren(
       tile(gbp(r.perYear.seats), 'a year in rented seats; ' + gbp(r.over.seats) + ' ' + yrs),
-      tile(gbp(r.perYear.ownKey), 'a year with your own key, at most; ' + gbp(r.over.ownKey) + ' ' + yrs),
-      tile(gbp(r.perYear.inBrowser), 'a year in your browser, at most; ' + gbp(r.over.inBrowser) + ' ' + yrs),
+      tile(gbp(r.perYear.ownKey), 'a year with your own key, at the Claude Sonnet 5 rate, recycling not counted; ' + gbp(r.over.ownKey) + ' ' + yrs),
+      tile(gbp(r.perYear.inBrowser), 'a year in your browser' + (r.inputs.hoursPerYear === BASIS.hoursPerYear.value ? ', at most (every hour counted)' : '') + '; ' + gbp(r.over.inBrowser) + ' ' + yrs),
       tile(gbp(r.perYear.off), 'a year with AI off'));
     const key = r.savingOver.ownKey, web = r.savingOver.inBrowser;
     $('cc-line').textContent = r.inputs.people + ' people asking ' + r.inputs.questionsPerWeek + ' questions a week each is ' + r.questions.toLocaleString('en-GB') + ' questions a year. ' +
@@ -1518,7 +1518,7 @@ td.off{color:var(--cream-muted)}
       BASIS = await res.json();
       $('cc-sources').replaceChildren(...sourcesOf(BASIS).map((s) => {
         const li = el('li'), b = BASIS[s.key];
-        const v = b.value !== undefined ? b.value + (b.unit ? ' ' + b.unit : '') : b.inPerM + ' in, ' + b.outPerM + ' out, ' + b.unit;
+        const v = b.value !== undefined ? b.value + ' ' + s.unit + (s.key === 'cpi' ? ' (' + Math.round(b.value * 1000) / 10 + '%)' : '') : b.inPerM + ' in, ' + b.outPerM + ' out, ' + s.unit;
         li.append(el('b', s.what || s.key), document.createTextNode(': ' + v + ' '));
         if (s.source) { const a = el('a', 'source'); a.href = s.source; a.target = '_blank'; a.rel = 'noopener'; li.append(a); }
         if (b.via) li.append(document.createTextNode(' (' + b.via + ')'));

@@ -28,9 +28,12 @@ function figures(basis) {
   return Object.values(out).every(isNum) ? out : null;
 }
 
-/** where each figure came from, for the page to list beside the numbers */
+/** the unit of each figure the basis states without one, read off the basis's own key names; words, never numbers */
+export const UNITS = Object.freeze({ fxGbpPerUsd: 'pounds per US dollar', laptopExtraWatts: 'watts', hoursPerYear: 'hours a year', electricityPencePerKwh: 'pence per kWh', cpi: 'a year, as a fraction' });
+
+/** where each figure came from, for the page to list beside the numbers: what it is, its unit, its source */
 export function sourcesOf(basis) {
-  try { return BASIS_KEYS.map((k) => ({ key: k, what: basis[k].what || basis[k].product, source: basis[k].source })); } catch { return []; }
+  try { return BASIS_KEYS.map((k) => ({ key: k, what: basis[k].what || basis[k].product, unit: basis[k].unit || UNITS[k], source: basis[k].source })); } catch { return []; }
 }
 
 /** a yearly cost carried over `years`, rising by CPI each year after the first */
@@ -69,4 +72,4 @@ export function aiCase(basis, input) {
   } catch { return { ok: false, why: 'the inputs could not be read' }; }
 }
 
-export default { DEFAULTS, BASIS_KEYS, sourcesOf, over, aiCase };
+export default { DEFAULTS, BASIS_KEYS, UNITS, sourcesOf, over, aiCase };

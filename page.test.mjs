@@ -79,6 +79,8 @@ test('the cost case names the model its own-key line is priced at, and the ratio
   // "twice" is written in the text: it must be what recycle.mjs's Opus 5.5 rates are to the basis's frontier rates, both ways
   assert.equal(OPUS_5_5.input / basis.frontier.inPerM, 2);
   assert.equal(OPUS_5_5.output / basis.frontier.outPerM, 2);
+  says('on Claude Opus 5.5, the kit\'s default, the own-key line is twice that before recycling');
+  assert.match(html, /'a year with your own key, at the Claude Sonnet 5 rate, recycling not counted; '/, 'the own-key tile says which rate it is at');
   says('The kit\'s default, Claude Opus 5.5, is twice that per token');
 });
 

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import CC, { DEFAULTS, BASIS_KEYS, sourcesOf, over, aiCase } from './costcase.mjs';
+import CC, { DEFAULTS, BASIS_KEYS, UNITS, sourcesOf, over, aiCase } from './costcase.mjs';
 
 const RAW = readFileSync(new URL('./basis/basis.json', import.meta.url));
 const BASIS = JSON.parse(RAW.toString('utf8'));
@@ -106,6 +106,14 @@ test('sourcesOf · every figure the case reads, with what it is and where it cam
   assert.match(by.frontier.source, /^https:\/\/platform\.claude\.com\//);
   assert.match(by.laptopExtraWatts.what, /^Intel Core i7-1255U/, 'a figure says what it is');
   for (const k of ['seat.copilot', 'frontier', 'fxGbpPerUsd', 'laptopExtraWatts', 'electricityPencePerKwh', 'cpi']) assert.match(by[k].source, /^https:\/\//, k);
+  // every figure carries a unit: the basis's own where it states one, else the words its key name says
+  assert.equal(by['seat.copilot'].unit, 'GBP per user per month', 'the basis\'s own unit comes first');
+  assert.equal(by.frontier.unit, 'USD per million tokens');
+  assert.deepEqual(Object.fromEntries(['fxGbpPerUsd', 'laptopExtraWatts', 'hoursPerYear', 'electricityPencePerKwh', 'cpi'].map((k) => [k, by[k].unit])),
+    { fxGbpPerUsd: 'pounds per US dollar', laptopExtraWatts: 'watts', hoursPerYear: 'hours a year', electricityPencePerKwh: 'pence per kWh', cpi: 'a year, as a fraction' });
+  for (const x of s) assert.ok(typeof x.unit === 'string' && x.unit.length > 0 && !/\d/.test(UNITS[x.key] || ''), x.key);
+  assert.equal(sourcesOf({ ...BASIS, cpi: { ...BASIS.cpi, unit: 'per cent' } }).find((x) => x.key === 'cpi').unit, 'per cent', 'a unit in the basis wins over the key name');
+  assert.ok(Object.isFrozen(UNITS));
   assert.deepEqual(sourcesOf(null), []);
   assert.deepEqual(sourcesOf({}), []);
 });
@@ -114,5 +122,5 @@ test('the module carries no price of ours and the defaults are frozen', () => {
   assert.ok(Object.isFrozen(DEFAULTS) && Object.isFrozen(BASIS_KEYS));
   assert.deepEqual(DEFAULTS, { people: 20, questionsPerWeek: 50, tokensIn: 2150, tokensOut: 400, years: 3 });
   assert.equal(CC.aiCase, aiCase); assert.equal(CC.over, over); assert.equal(CC.sourcesOf, sourcesOf);
-  assert.equal(CC.DEFAULTS, DEFAULTS); assert.equal(CC.BASIS_KEYS, BASIS_KEYS);
+  assert.equal(CC.DEFAULTS, DEFAULTS); assert.equal(CC.BASIS_KEYS, BASIS_KEYS); assert.equal(CC.UNITS, UNITS);
 });
