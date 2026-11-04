@@ -34,7 +34,8 @@ function j2(f) {
 }
 function j3(f) {
   const x = of(f, 'j3');
-  const ok = n(x.asks) >= 1 && n(x.toDead) <= 2 && x.answeredAfterLastDead === true;
+  // a count is a whole number of asks: n() reads junk as -1, so the bar needs its floor too, or junk would pass as "at most 2"
+  const ok = n(x.asks) >= 1 && n(x.toDead) >= 0 && x.toDead <= 2 && x.answeredAfterLastDead === true;
   return [ok, (typeof x.killed === 'string' ? x.killed + ', the holder the triage asks were going to, killed; ' + (n(x.askers) > 1 ? 'each of the ' + x.askers + ' askers finds out on its own; ' : '') : '') + n(x.toDead) + ' of the ' + n(x.asks) + ' asks after the holder died went to it (bar 2)' + (n(x.toDead) > 0 ? ', the last at ask ' + x.lastToDead : '') + '; every ask after that ' + (x.answeredAfterLastDead === true ? 'went to a live holder and was answered' : 'did NOT all go to a live holder and get answered')];
 }
 function j4(f) {

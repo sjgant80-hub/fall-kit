@@ -87,6 +87,11 @@ test('J1–J4: each condition on its own', () => {
   assert.equal(t('J2', (f) => { f.j2.triageAfter20 = 0; }).measured.includes('(0%)'), true, 'no division by nothing');
   assert.equal(t('J3', (f) => { f.j3.toDead = 3; }).held, false, 'three is past the bar of two');
   assert.equal(t('J3', (f) => { f.j3.toDead = 0; }).held, true);
+  assert.equal(t('J3', (f) => { f.j3.toDead = -1; }).held, false, 'a junk count is not "at most 2"');
+  assert.equal(t('J3', (f) => { f.j3.toDead = 1.5; }).held, false, 'nor is a fraction a count');
+  assert.equal(t('J3', (f) => { f.j3.toDead = '1'; }).held, false, 'nor is text');
+  assert.equal(t('J3', (f) => { delete f.j3.toDead; }).held, false, 'a missing count is not zero');
+  assert.equal(t('J3', (f) => { f.j3.toDead = 2; }).held, true, 'exactly the bar');
   assert.doesNotMatch(t('J3', (f) => { f.j3.toDead = 0; }).measured, /the last at ask/);
   assert.equal(t('J3', (f) => { f.j3.answeredAfterLastDead = false; }).held, false);
   assert.match(t('J3', (f) => { f.j3.answeredAfterLastDead = false; }).measured, /did NOT all go/);
