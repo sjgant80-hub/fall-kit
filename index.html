@@ -1096,7 +1096,7 @@ td.off{color:var(--cream-muted)}
   <p class="lede">Fall Kit is one small script. Put it in a web page and that page gets an AI helper that the person using it controls: <strong>off</strong>, a model that runs <strong>inside their own browser</strong>, or <strong>their own key</strong> to a frontier model such as Claude. Nothing goes through us: there is no server, no account and no middleman.</p>
   <p class="lede" style="margin-bottom:0">It is also the first of five studs on <a href="#socket">the Lego socket</a>, the standard every estate build carries so that any build fits any other.</p>
   <div class="jump">
-    <a href="#start">Start here</a><a href="#how">How it works</a><a href="#recycling">Recycling</a><a href="#keys">Your keys</a><a href="#socket">The socket</a><a href="core/">The foundation</a><a href="#try">Try it</a><a href="#blueprint">Blueprint</a><a href="#embed">Embed</a><a href="#business">For a business</a>
+    <a href="#start">Start here</a><a href="#how">How it works</a><a href="#recycling">Recycling</a><a href="#keys">Your keys</a><a href="#socket">The socket</a><a href="core/">The foundation</a><a href="#try">Try it</a><a href="#blueprint">Blueprint</a><a href="#embed">Embed</a><a href="#business">For a business</a><a href="#cost">The cost case</a><a href="#paper">The paper</a>
   </div>
 </div>
 
@@ -1147,7 +1147,7 @@ td.off{color:var(--cream-muted)}
 
 <h2 id="recycling">Recycling: the opening is paid for once</h2>
 <p>Every question in a talk sends the same opening before the new words. Fall Kit puts that opening first, keeps it the same every time, and marks it for the provider's cache. The provider then stores it once and reads it back for every later question at a fraction of the price. On Claude Opus 5.5 a cache read costs <strong>$0.20 per million tokens instead of $4</strong>; writing it costs $5 per million, once. OpenAI, Google and OpenRouter recycle repeated openings on their own.</p>
-<p class="small">Two conditions, stated straight: the opening must be at least 512 tokens on the newest Claude models, and the next question must start within five minutes (each read restarts the five minutes). Prices: Anthropic's published Claude API rates for Claude Opus 5.5.</p>
+<p class="small">Two conditions, stated straight: the opening must be at least 512 tokens on the newest Claude models, and the next question must start within five minutes (each read restarts the five minutes). Prices: Anthropic's published Claude API rates for Claude Opus 5.5 (<a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">pricing</a>; the cache write is 1.25 times the input rate and the five-minute window is on the <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">prompt caching</a> page). This page's tests check every rate written here against <code>recycle.mjs</code>.</p>
 <p class="small"><strong>In your own code:</strong> keep your opening the same string on every call, and hand the conversation back exactly as <code>FallKit.aiChat</code> returned it (see <a href="#embed">Embed</a>). The kit does the marking; <code>FallKit.lastUsage().recycled</code> tells you it worked.</p>
 <div class="demo-box">
   <h3>What it costs your team, worked out by <code>recycle.mjs</code></h3>
@@ -1238,11 +1238,14 @@ td.off{color:var(--cream-muted)}
 <div class="scroll"><table>
 <thead><tr><th>File</th><th>What it does</th><th>What proves it</th></tr></thead>
 <tbody>
-<tr><td><code>fall-kit.js</code></td><td>The brain: the tier picker, the AI chip with Ask about this page and its settings, one way to call every provider for text, images, video, voice and listening, recycling, usage receipts, keys held in the tab, the same-device mesh.</td><td><code>test.mjs</code>: 18 tests, run on GitHub's machines</td></tr>
+<tr><td><code>fall-kit.js</code></td><td>The brain: the tier picker, the AI chip with Ask about this page and its settings, one way to call every provider for text, images, video, voice and listening, recycling, usage receipts, keys held in the tab, the same-device mesh.</td><td><code>test.mjs</code>: 19 tests, run on GitHub's machines (this page's own test counts them)</td></tr>
 <tr><td><code>socket.mjs</code></td><td>The socket: measures a build's five studs from its files, makes its kard (the build's <code>kard.json</code>: what it is, what rented tool it retires, where it lives and which studs it has), checks any <code>kard.json</code> field by field, and says whether a build's tests passed on GitHub (<code>verdictOf</code>: green when one run succeeded and none failed or is still running).</td><td><code>socket.test.mjs</code> and the mutation witness: every planted bug caught</td></tr>
 <tr><td><code>recycle.mjs</code></td><td>The recycling saving at published prices, for one talk and for a team's month.</td><td><code>recycle.test.mjs</code> and the mutation witness</td></tr>
 <tr><td><code>kard-writer.mjs</code></td><td>Writes a build's <code>kard.json</code> from its own files. With <code>--check</code> it fails the build's tests if the file no longer matches.</td><td>uses <code>socket.mjs</code>; nothing is typed by hand</td></tr>
 <tr><td><code>porter.mjs</code></td><td>Copies the kit into a build between its markers, before the page's own <code>&lt;/head&gt;</code>; <code>--update</code> replaces an older copy in place.</td><td>the build's own page gate</td></tr>
+<tr><td><code>costcase.mjs</code></td><td>The cost case below: a rented assistant seat for each person, against the kit with your own key or in your browser, every outside figure read from the sourced basis.</td><td><code>costcase.test.mjs</code> and the mutation witness: every planted bug caught</td></tr>
+<tr><td><code>basis/basis.json</code></td><td>The sourced figures the cost case reads (ONS, DESNZ, the ECB, the vendors' own price pages), each with its link. Not ours: copied byte for byte from sovereign-enterprise at a pinned commit.</td><td><code>basis/vendor.mjs --check</code> in CI fetches the source at that commit and refuses a single changed byte</td></tr>
+<tr><td><code>page.test.mjs</code></td><td>This page's own test: every section a stranger needs is here, every number written in its text matches the kernel that makes it, and the credits are on it.</td><td>run on GitHub's machines with the rest</td></tr>
 <tr><td><code>markup.mjs</code></td><td>Finds where a tag sits in the page's markup and passes over the same tag inside a script's text, so the kit is never put into the middle of a build's own code.</td><td><code>markup.test.mjs</code> and the mutation witness</td></tr>
 <tr><td><code>shim.js</code></td><td>The one-line loader for a build that does not carry its own copy. Does nothing if the kit is already there.</td><td>this repository's page gate</td></tr>
 <tr><td><code>socket-watch.mjs</code></td><td>Clones every build each day and re-measures it against its own <code>kard.json</code>. A kard that no longer matches its build is named.</td><td>the <strong>socket-watch</strong> workflow: red when any kard stops telling the truth</td></tr>
@@ -1298,15 +1301,46 @@ td.off{color:var(--cream-muted)}
 <thead><tr><th>Role</th><th>What changes</th></tr></thead>
 <tbody>
 <tr><td><strong>CEO</strong></td><td>AI help inside every internal tool, under your own control, in weeks rather than a procurement cycle. No new company sits between you and the model.</td></tr>
-<tr><td><strong>CFO</strong></td><td>No licence fee: the kit is MIT. You pay your chosen provider at its published rates for what is used, and recycling cuts the repeated part. The calculator above works out the month for your numbers.</td></tr>
+<tr><td><strong>CFO</strong></td><td>No licence fee: the kit is MIT. You pay your chosen provider at its published rates for what is used, and recycling cuts the repeated part. The calculator above works out the month for your numbers; <a href="#cost">the cost case</a> below sets a year of it against a rented assistant seat for each person, on sourced figures, over as many years as you choose.</td></tr>
 <tr><td><strong>COO</strong></td><td>The same chip and the same settings in every tool, so people learn it once. Tools keep working when AI is off.</td></tr>
 <tr><td><strong>CTO / CISO</strong></td><td>No server and no proxy to run or secure. Keys are held in the tab and never stored unless the person chooses. Requests go straight from the browser to the provider, keys in headers only. A page's content security policy can allow exactly the providers you approve and nothing else. The source is open and tested on every change.</td></tr>
 <tr><td><strong>Teams</strong></td><td>Help where the work is, with the provider the company approved, or a model on their own machine when the data must not leave it.</td></tr>
+<tr><td><strong>Procurement</strong></td><td>Nothing to license and no new data processor to assess: the kit is MIT code you copy into your own pages, with no server, account or analytics of ours. The one contract that matters is the one you already hold with the AI provider you choose, or none at all when the model runs in the browser. Support, if you want it, is agreed per deployment (below).</td></tr>
 </tbody>
 </table></div>
+
+<h3 id="cost">The cost case: a rented assistant seat, or the kit</h3>
+<p>What the AI helper itself costs your team, three ways. Every outside figure comes from a sourced basis, each one linked below with what it is; the basis is not ours, it is copied byte for byte from <a href="https://github.com/sjgant80-hub/sovereign-enterprise/blob/003e44795bc0ef90c92b7ee6a53160f51be1be79/data/basis.json" target="_blank" rel="noopener">sovereign-enterprise</a>, and CI refuses a single changed byte. The people, the questions, the words and the hours are yours to set; the starting figures are assumptions, not measurements. The sums are <code>costcase.mjs</code>, mutation-tested on every change. No price of ours appears: the kit has none.</p>
+<ul class="small">
+<li><strong>A rented seat each:</strong> the per-person monthly seat in the basis, for every person, every month.</li>
+<li><strong>Your own key:</strong> every question pays the provider for the words sent and returned, at the frontier rate in the basis, turned into pounds at the basis's exchange reference. Recycling is not counted (the basis carries no cache rate), so this is the most it would be.</li>
+<li><strong>In your browser:</strong> only the extra electricity of the laptop chip in the basis while it runs the model. Leave the hours empty and every hour of the year is counted, so it is never understated; put in your own hours for a truer figure.</li>
+<li><strong>Off:</strong> nothing.</li>
+<li><strong>Which model:</strong> the own-key line is at the frontier rate in the basis, Claude Sonnet 5's published API rate. The kit's default, Claude Opus 5.5, is twice that per token (its rates are in <a href="#recycling">Recycling</a> above), so on Opus 5.5 that line doubles before recycling takes the repeated opening back off.</li>
+<li><strong>Not counted:</strong> new machines, because In your browser runs on the laptops people already have (where WebGPU is available; see the risks below), and the support a deployment may agree, which is set in its own agreement.</li>
+<li><strong>Like for like:</strong> a seat and the kit both help each person; neither takes a task off anyone, so the staff time is the same on every line and is left out. Every line rises by inflation each year after the first, at the basis's CPI.</li>
+</ul>
+<div class="demo-box">
+  <div class="calc" id="cc-calc">
+    <label>People <input id="cc-people" type="number" min="1" max="100000" step="1" value="20"></label>
+    <label>Questions each a week <input id="cc-q" type="number" min="0" max="10000" value="50"></label>
+    <label>Tokens sent per question <input id="cc-in" type="number" min="0" max="1000000" value="2150"></label>
+    <label>Tokens back per answer <input id="cc-tout" type="number" min="0" max="1000000" value="400"></label>
+    <label>Hours a year each laptop runs the model <input id="cc-hours" type="number" min="0" placeholder="every hour of the year"></label>
+    <label>Years <input id="cc-years" type="number" min="1" max="10" step="1" value="3"></label>
+  </div>
+  <div id="cc-out" class="tiles" aria-live="polite"><div class="tile"><b>…</b><span>loading the sourced basis</span></div></div>
+  <p class="small" id="cc-line"></p>
+  <p class="small">Where each figure comes from:</p>
+  <ul class="small" id="cc-sources"></ul>
+  <p class="small" id="cc-currency"></p>
+  <p class="small">What a seat buys is more than a helper in your own pages: Microsoft 365 Copilot works inside Microsoft 365, with your organisation's data there. This compares what the helper costs, not what each one does. Where your people need that, keep the seats; in the tools Fall Kit sits in, nobody needs one.</p>
+</div>
 <h3>Security, data protection and compliance</h3>
 <ul>
 <li><strong>Where data goes:</strong> Off sends nothing. In your browser sends nothing. Your own key sends the question to that provider only, under your agreement with that provider. Fall Kit adds no processor of its own: it has no server, no analytics and no account.</li>
+<li><strong>Under UK GDPR and GDPR:</strong> with Your own key, the provider you choose processes the question under the contract you already hold with it. Fall Kit is code that runs in your own pages; it is not a processor, because nothing it handles reaches us. With Off or In your browser nothing is processed outside the person's own machine.</li>
+<li><strong>The code you run:</strong> the one-line loader fetches the newest kit from this repository's site on every load. For a tool where the code must be the code you reviewed, copy the kit in with <code>porter.mjs</code> and serve it from your own host; it then changes only when you change it.</li>
 <li><strong>Keys:</strong> held in tab memory; kept on the device only when the person ticks the box; cleared with one button.</li>
 <li><strong>Handling keys well:</strong> create a separate key for this use in the provider's own console, give it a monthly spending limit there, and revoke it there the moment it may have leaked. A revoked key stops working everywhere at once; nothing in Fall Kit needs changing.</li>
 <li><strong>Locking it down:</strong> set a content security policy on your pages that allows only your approved providers. Kardlings, an estate build, does exactly this for four providers. For a page that carries the kit inline and allows Your own key with those four:</li>
@@ -1323,16 +1357,31 @@ td.off{color:var(--cream-muted)}
 <li><strong>Week 3 on:</strong> add it to the next tool with <code>porter.mjs</code>; write each tool's <code>kard.json</code> so it fits the socket.</li>
 </ol>
 <h3>Support and ownership</h3>
-<p>MIT licence: copy the kit into your own tools and it is yours, with no lock-in and nothing to renew. Questions and fixes go through the <a href="https://github.com/sjgant80-hub/fall-kit/issues" target="_blank" rel="noopener">GitHub repository</a>.</p>
+<p>Supplied by <a href="https://www.ai-nativesolutions.com" target="_blank" rel="noopener">AI Native Solutions</a>; start through that site. Support, service levels, warranty and liability are agreed per deployment, in each deployment's agreement. The code is MIT-licensed: copy the kit into your own tools and it is yours, with no lock-in and nothing to renew, and it keeps running without us, because nothing of ours is in the path between your page and the provider you chose. Public questions and fixes can also go through the <a href="https://github.com/sjgant80-hub/fall-kit/issues" target="_blank" rel="noopener">GitHub repository</a>.</p>
+<p><strong>Leaving:</strong> there is nothing to leave. Delete the kit from a page and the page works as it did with AI off; your keys, your provider account and your data were never ours.</p>
 <h3>Risks, answered straight</h3>
 <ul>
 <li><strong>A key in a browser tab can be read by any script running on that page.</strong> Put keys only into pages you trust, set a content security policy, and close the tab when done. The key does not outlive it unless kept on purpose.</li>
 <li><strong>In-browser models need a browser with WebGPU and room for the model.</strong> WebGPU runs in Chrome and Edge 113 or later on desktop, Chrome on recent Android phones, Safari 26, and Firefox 141 or later on Windows. On older machines, Off and Your own key still work.</li>
-<li><strong>Providers change models and prices.</strong> The model lists live in one file; the calculator takes the rates as inputs.</li>
+<li><strong>Providers change models and prices.</strong> The model lists live in one file; the calculator takes the rates as inputs, and the cost case reads its figures from one dated, sourced file, so a change is a re-vendored file and a green CI run, not an edit to the page.</li>
+<li><strong>"Our people already have assistant seats."</strong> Then the cost case shows what the seats cost against the kit in the tools it sits in. It does not claim the kit replaces what a seat does inside Microsoft 365.</li>
+<li><strong>"Who answers when it breaks?"</strong> With AI off the build still works, so a fault in the kit never stops the tool. For a deployment that wants named support, it is agreed with AI Native Solutions in that deployment's agreement.</li>
 <li><strong>Recycling needs a long enough opening and questions within five minutes.</strong> Below that, you pay the normal price and nothing breaks.</li>
 </ul>
 <h3>The case for the board</h3>
-<p>AI in every tool, owned outright, no per-seat licence, no new data processor, and a provider bill that falls as people use it more, because the repeated part is recycled. The source is open, and the tests run where anyone can see them.</p>
+<p>AI in every tool, owned outright, no per-seat licence, no new data processor, and a provider bill that falls as people use it more, because the repeated part is recycled. The cost case above sets that against a seat for each person on sourced figures you can check line by line. The source is open, and the tests run where anyone can see them.</p>
+
+<h2 id="paper">The paper: an AI helper the person controls</h2>
+<p><strong>The problem.</strong> A tool that wants AI help usually bolts on a rented layer: a seat for every person, or a server of the vendor's that holds the keys and passes every question through. Each is one more bill, one more company that sees the work, and one more thing to secure; when it is down, the tool's AI is down, and often the tool with it.</p>
+<p><strong>The design.</strong> Put the whole helper in the page, as one small script, and let the person using it choose where the thinking happens. Four choices carry the weight:</p>
+<ul>
+<li><strong>Off comes first.</strong> Every AI call answers <code>null</code> when the helper cannot serve it, and never throws, so a build always has to work without AI. <code>test.mjs</code> holds every call to that.</li>
+<li><strong>The person picks the brain.</strong> A model in their own browser sends nothing anywhere. Their own key goes from the tab straight to the provider they chose, in a header, held in the tab's memory unless they ask for it to be kept. There is no server of ours in between, so there is nothing of ours to trust, breach or switch off.</li>
+<li><strong>The repeated part is paid for once.</strong> The opening goes first, the same bytes every time, marked for the provider's cache, and a conversation is only ever added to. <code>recycle.mjs</code> works out what that saves, at the provider's published rates.</li>
+<li><strong>Every build says what it carries, and is checked.</strong> The socket measures five studs from a build's own files into its <code>kard.json</code>, and a daily run re-measures every build, so a kard that stops telling the truth turns red.</li>
+</ul>
+<p><strong>What is checked.</strong> Every push runs the kit's tests, the socket's, recycling's, the cost case's and this page's on GitHub's machines; a mutation gate (witness) plants bugs in each pure kernel and fails unless a test catches every one; a page gate checks the page parses, its links resolve and no key is committed. Anyone can watch those runs on the repository.</p>
+<p><strong>Honest limits.</strong> A key in a tab can be read by any script already running on that page, so a content security policy and trusted pages are part of using it. In-browser models need WebGPU and room for the model. The cost case leaves recycling out and, unless you set the hours, counts a laptop's extra draw for every hour of the year, so both kit lines are at their highest. This page keeps nothing of its own on your device, so its own kard says it has no memory stud; the kit's settings live inside the kit.</p>
 
 <h2>Doctrine</h2>
 <ul>
@@ -1343,7 +1392,8 @@ td.off{color:var(--cream-muted)}
 </ul>
 
 <div class="foot">
-  ◊ Fall Kit v3.2.0 · MIT · <a href="https://github.com/sjgant80-hub/fall-kit">github.com/sjgant80-hub/fall-kit</a> · part of the <a href="https://www.ai-nativesolutions.com">AI Native Solutions estate</a>
+  ◊ Fall Kit v3.2.0 · MIT · <a href="https://github.com/sjgant80-hub/fall-kit">github.com/sjgant80-hub/fall-kit</a> · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a> · gated by <a href="https://github.com/sjgant80-hub/witness">witness</a><br>
+  Powered by the Konomi architecture, created by Thomas Frumkin.
 </div>
 
 </main>
@@ -1434,6 +1484,52 @@ td.off{color:var(--cream-muted)}
     sum.replaceChildren(tile(String(builds.length), 'builds on the list'), tile(String(carry), 'carry a valid kard.json'), tile(String(fits), 'fit every one of the ' + STUDS.length + ' studs'));
   }
   socket();
+</script>
+<script type="module">
+  // ── the cost case: every outside figure from the vendored, sourced basis; every sum from costcase.mjs ──
+  import { aiCase, sourcesOf } from './costcase.mjs';
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+  const tile = (big, small) => { const t = el('div', null, 'tile'); t.append(el('b', big), el('span', small)); return t; };
+  const gbp = (x) => '£' + (x >= 100 ? Math.round(x).toLocaleString('en-GB') : x.toFixed(2));
+  let BASIS = null;
+  const val = (id) => { const v = $(id).value; return v === '' ? undefined : Number(v); };
+  function costCase() {
+    if (!BASIS) return;
+    const input = { people: val('cc-people'), questionsPerWeek: val('cc-q'), tokensIn: val('cc-in'), tokensOut: val('cc-tout'), years: val('cc-years'), hoursPerYear: val('cc-hours') };
+    for (const k of Object.keys(input)) if (input[k] === undefined) delete input[k];
+    const r = aiCase(BASIS, input);
+    if (!r.ok) { $('cc-out').replaceChildren(tile('—', r.why)); $('cc-line').textContent = ''; return; }
+    const y = r.inputs.years, yrs = y === 1 ? 'in a year' : 'over ' + y + ' years';
+    $('cc-out').replaceChildren(
+      tile(gbp(r.perYear.seats), 'a year in rented seats; ' + gbp(r.over.seats) + ' ' + yrs),
+      tile(gbp(r.perYear.ownKey), 'a year with your own key, at most; ' + gbp(r.over.ownKey) + ' ' + yrs),
+      tile(gbp(r.perYear.inBrowser), 'a year in your browser, at most; ' + gbp(r.over.inBrowser) + ' ' + yrs),
+      tile(gbp(r.perYear.off), 'a year with AI off'));
+    const key = r.savingOver.ownKey, web = r.savingOver.inBrowser;
+    $('cc-line').textContent = r.inputs.people + ' people asking ' + r.inputs.questionsPerWeek + ' questions a week each is ' + r.questions.toLocaleString('en-GB') + ' questions a year. ' +
+      (key >= 0 ? 'Against a seat each, your own key keeps ' + gbp(key) : 'At these figures your own key costs ' + gbp(-key) + ' more than a seat each') + ' ' + yrs + ', and ' +
+      (web >= 0 ? 'the browser keeps ' + gbp(web) : 'the browser costs ' + gbp(-web) + ' more') + ' (' + (r.inputs.hoursPerYear === BASIS.hoursPerYear.value ? 'with every hour of the year counted' : 'at ' + r.inputs.hoursPerYear.toLocaleString('en-GB') + ' hours a year each') + ').';
+  }
+  async function loadBasis() {
+    try {
+      const res = await fetch('./basis/basis.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error('basis ' + res.status);
+      BASIS = await res.json();
+      $('cc-sources').replaceChildren(...sourcesOf(BASIS).map((s) => {
+        const li = el('li'), b = BASIS[s.key];
+        const v = b.value !== undefined ? b.value + (b.unit ? ' ' + b.unit : '') : b.inPerM + ' in, ' + b.outPerM + ' out, ' + b.unit;
+        li.append(el('b', s.what || s.key), document.createTextNode(': ' + v + ' '));
+        if (s.source) { const a = el('a', 'source'); a.href = s.source; a.target = '_blank'; a.rel = 'noopener'; li.append(a); }
+        if (b.via) li.append(document.createTextNode(' (' + b.via + ')'));
+        return li;
+      }));
+      $('cc-currency').textContent = 'Currency, as the basis states it: ' + BASIS.currency + '.';
+      costCase();
+    } catch (e) { $('cc-out').replaceChildren(tile('—', 'the sourced basis did not load; reload the page')); }
+  }
+  for (const id of ['cc-people', 'cc-q', 'cc-in', 'cc-tout', 'cc-hours', 'cc-years']) $(id).addEventListener('input', costCase);
+  loadBasis();
 </script>
 
 

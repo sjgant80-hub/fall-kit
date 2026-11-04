@@ -1,0 +1,15 @@
+{
+ "kind": "fall-kit.basis.vendor",
+ "v": 1,
+ "note": "Copied byte for byte from the repo at the commit named (git show of the committed blob, never a working copy). Never edit a vendored file; re-vendor. Every figure in it names its own source.",
+ "files": [
+  {
+   "path": "basis/basis.json",
+   "repo": "sovereign-enterprise",
+   "commit": "003e44795bc0ef90c92b7ee6a53160f51be1be79",
+   "src": "data/basis.json",
+   "sha256": "83e9c2effa2f81596dcfa7110f030940032c1910cdf928d27d628ae59d73bb42",
+   "what": "the sourced cost basis (ONS, DESNZ, ECB, the vendors' own price pages) the For a business cost case reads"
+  }
+ ]
+}
