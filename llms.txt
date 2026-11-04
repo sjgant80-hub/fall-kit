@@ -1,6 +1,6 @@
 # fall-kit
 
-> Fall Kit v3.1.1: one script that gives any web page an AI helper the person controls (off, WebLLM in the browser, or their own key straight to the provider; keys held in the tab), with recycling of the opening, and the home of the Lego socket (kard.v1) every estate build carries. MIT.
+> Fall Kit v3.2.0: one script that gives any web page an AI helper the person controls (off, WebLLM in the browser, or their own key straight to the provider; keys held in the tab), with recycling of the opening, and the home of the Lego socket (kard.v1) every estate build carries. MIT.
 
 ## Canonical URL
 
@@ -12,6 +12,16 @@ https://sjgant80-hub.github.io/fall-kit/core/ — the modules every estate node 
 
 https://sjgant80-hub.github.io/fall-kit/core/phase2/ — Phase 2, LIGHT everywhere: the estate keeps and carries everything as signed LIGHT packets checked before they are read, and one thin, mutation-tested edge (core/edge.mjs) turns outside JSON into signed packets and back, refusing anything malformed at a named stage (size, UTF-8, JSON, declared shape). Fifteen claims sealed first over five passes (core/phase2/claims.json); pass 1 measured the door on 5,532 payloads in standard formats from five pinned public repos (none admitted, none decoded), 6,000 LIGHT packets no trusted key signed (each refused at its own stage), and 4,671 trusted packets (all admitted intact). The receipt (core/receipts/phase2.json) re-runs byte for byte in CI.
 
+https://sjgant80-hub.github.io/fall-kit/core/phase3/ — Phase 3, the mesh: nodes and relays as separate processes, relays that read no body (core/relay.mjs), the founder's roster (core/roster.mjs), routing by answers that check, a CRDT shared map, shared immunity. 13 claims sealed first: 11 held, J3 and J4 failed and kept. Phase 3b and 3c (#fix) fix them as new sealed claims.
+
+https://sjgant80-hub.github.io/fall-kit/core/phase4/ — Phase 4, a self-model (core/selfmodel.mjs) and gated growth (core/growth.mjs) on five UCI datasets. 10 claims sealed first: 8 held, G2 and G3 failed and kept.
+
+https://sjgant80-hub.github.io/fall-kit/core/phase5/ — Phase 5, the living website: a door on raw bytes (core/site.mjs), a small model that can only pick a route (core/mind.mjs), local-first (core/egress.mjs). 17 claims sealed first: 14 held, D2, M3 and Q1 failed and kept; Phase 5b 4 of 6.
+
+https://sjgant80-hub.github.io/fall-kit/core/phase6/ — Phase 6, every node keeps its own books (contribution entries, an auditor that re-checks each one, the switch off; core/economy.mjs). 11 claims sealed first: 9 held, C8 and C10 failed and kept. Phase 6b (#the-fix, core/names.mjs) binds a node's name to its key: 9 of 9.
+
+https://sjgant80-hub.github.io/fall-kit/core/phase7/ — Phase 7, client builds: a real client's booking engine (wishwood) as a mesh organ, and grown as the client's own organism from a seed phrase (core/seed.mjs). 13 claims sealed first: 12 held, B3 failed and kept. Phase 7b (#the-bridge, core/node.mjs relay) fixes it: 6 of 6.
+
 ## Files
 
 - fall-kit.js: the kit (FallKit global): aiComplete, aiChat, askPage, pageOpening, aiImage, aiVideo, aiTTS, aiSTT, lastUsage, forgetKeys, requestOf, textOf, usageOf, init, openSettings, meshStart, meshPost, helpSection
@@ -20,6 +30,9 @@ https://sjgant80-hub.github.io/fall-kit/core/phase2/ — Phase 2, LIGHT everywhe
 - socket-watch.mjs: clones all 100 builds and re-measures each against its kard.json (daily workflow)
 - socket-snapshot.mjs → socket-kards.json: a dated record of the 100 (kard, served commit, its GitHub runs and verdictOf them, live status); Kardlings vendors it for its gear cards
 - recycle.mjs: talkCost and teamCost at published rates (default Claude Opus 5.5)
+- costcase.mjs: the For a business cost case (a rented assistant seat each, against the kit with your own key or in the browser), every outside figure read from basis/basis.json
+- basis/basis.json: sourced figures (ONS, DESNZ, ECB, vendor price pages), vendored byte for byte from sovereign-enterprise at the commit basis/SOURCES.json pins; basis/vendor.mjs --check
+- page.test.mjs: the page explains itself and every number in its text is its kernel's
 - socket-builds.json: the 100 builds that carry the socket (branch/page where a site is not served from the default branch's root)
 - porter.mjs: inlines the kit into a build before its own </head> (markup.mjs: never inside a script); shim.js: one-line loader
 - kard.json: this repo's own kard

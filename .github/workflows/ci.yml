@@ -13,24 +13,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run unit tests (the kit, the socket, recycling, markup)
+      - name: Run unit tests (the kit, the socket, recycling, markup, the cost case, the page, and every core test)
         run: npm test
       - name: kard.json is what this repo's files show now
         run: npm run kard:check
-      - name: mutation gate (witness) on the pure kernels
+      - name: the cost case's sourced basis is byte-identical to its source repo at the pinned commit
+        run: node basis/vendor.mjs --check
+      - name: mutation gate (witness v0.6) on the kit's pure kernels; every mutant tried, none may survive
         # pinned to a tag so the verdict is about this code, not whatever witness was that morning
         run: |
-          git clone --depth 1 --branch v0.2 https://github.com/sjgant80-hub/witness.git .witness
-          node .witness/witness.mjs mutate socket.mjs  --cap 400 --test node --test socket.test.mjs
-          node .witness/witness.mjs mutate recycle.mjs --cap 400 --test node --test recycle.test.mjs
-          node .witness/witness.mjs mutate markup.mjs  --cap 400 --test node --test markup.test.mjs
+          git clone --depth 1 --branch v0.6 https://github.com/sjgant80-hub/witness.git .witness
+          for k in socket recycle markup costcase; do
+            node .witness/witness.mjs mutate $k.mjs --timeout 120000 --cap 1000 --test timeout -k 5 120 node --test $k.test.mjs | tee /tmp/wk.txt
+            grep -q '"clean": true' /tmp/wk.txt || { echo "::error::mutants survived in $k.mjs"; exit 1; }
+            grep -q '"capped": false' /tmp/wk.txt || { echo "::error::the gate on $k.mjs was capped: not every mutant was tried"; exit 1; }
+          done
       - name: the foundation's vendored kernels are byte-identical to their source repos at the pinned commits
         run: node core/tools/vendor.mjs --check
       - name: mutation gate on the foundation's own organs (witness v0.6; a survivor is killed, or baselined with a written reason in core/witness.baseline.json)
         run: |
           git clone --depth 1 --branch v0.6 https://github.com/sjgant80-hub/witness.git .witness6
           # each test file runs in one process under the OS timeout, so a mutant that hangs is killed cleanly
-          for k in antibody identity node judge edge mesh phase2/judge phase2/census relay roster phase3/judge phase3b/judge phase3c/judge selfmodel growth phase4/judge site mind egress phase5/judge phase5b/judge economy phase6/judge names phase6b/judge seed phase7/judge phase7b/judge; do
+          for k in antibody identity node judge edge mesh phase2/judge phase2/census relay roster phase3/judge phase3b/judge phase3c/judge selfmodel growth phase4/judge site mind egress phase5/judge phase5b/judge economy phase6/judge names phase6b/judge seed phase7/judge phase7b/judge staffcase; do
             node .witness6/witness.mjs mutate core/$k.mjs --timeout 120000 --cap 1000 --test timeout -k 5 90 node core/$k.test.mjs | tee /tmp/w.txt
             grep -q '"clean": true' /tmp/w.txt || { echo "::error::mutants survived in core/$k.mjs"; exit 1; }
             grep -q '"capped": false' /tmp/w.txt || { echo "::error::the gate on core/$k.mjs was capped: not every mutant was tried"; exit 1; }

@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sjgant80-hub.github.io/fall-kit/</loc><lastmod>2026-07-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://sjgant80-hub.github.io/fall-kit/llms.txt</loc><lastmod>2026-07-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://sjgant80-hub.github.io/fall-kit/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://sjgant80-hub.github.io/fall-kit/llms.txt</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://sjgant80-hub.github.io/fall-kit/core/</loc><lastmod>2026-10-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://sjgant80-hub.github.io/fall-kit/core/phase2/</loc><lastmod>2026-10-26</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sjgant80-hub.github.io/fall-kit/core/phase3/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sjgant80-hub.github.io/fall-kit/core/phase4/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sjgant80-hub.github.io/fall-kit/core/phase5/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sjgant80-hub.github.io/fall-kit/core/phase6/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sjgant80-hub.github.io/fall-kit/core/phase7/</loc><lastmod>2026-11-04</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
 </urlset>

@@ -17,12 +17,15 @@ It is also the home of the estate's Lego socket: `socket.mjs` (the five studs an
 ## How to run and verify
 
 - `npm test` — `node --test`: `test.mjs` (the kit under Node), `socket.test.mjs`, `markup.test.mjs`,
-  `recycle.test.mjs`.
+  `recycle.test.mjs`, `costcase.test.mjs` (the cost case), `page.test.mjs` (the page explains itself and every number
+  in its text is its kernel's), and every `core/**/*.test.mjs`.
+- `node basis/vendor.mjs --check` — the cost case's `basis/basis.json` is byte for byte the file at the repo and commit
+  `basis/SOURCES.json` names. Never edit it; re-vendor it and update the pin.
 - Mutation witness on the pure kernels (CI runs it):
-  `git clone --depth 1 --branch v0.2 https://github.com/sjgant80-hub/witness .witness`, then
-  `node .witness/witness.mjs mutate socket.mjs --cap 400 --test node --test socket.test.mjs`
-  (and the same for `recycle.mjs` and `markup.mjs`). All must be clean; kill a survivor with a test, or
-  restructure an equivalent mutant away. Never baseline one.
+  `git clone --depth 1 --branch v0.6 https://github.com/sjgant80-hub/witness .witness`, then
+  `node .witness/witness.mjs mutate socket.mjs --cap 1000 --test node --test socket.test.mjs`
+  (and the same for `recycle.mjs`, `markup.mjs` and `costcase.mjs`). All must be clean and not capped; kill a survivor
+  with a test, or restructure an equivalent mutant away. Never baseline one here.
 
 ## Ground rules for changes
 

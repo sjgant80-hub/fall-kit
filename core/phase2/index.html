@@ -207,6 +207,7 @@ if (out.ok) reply(200, out.json);</pre>
 <h2 id="business">For a business</h2>
 <p class="lede">What it gives you: inside your estate, nothing reads a message it cannot prove came from a key you trust, and only one small, tested edge reads the outside world's formats.</p>
 <div class="scroll"><table><thead><tr><th>Who</th><th>What changes</th></tr></thead><tbody>
+  <tr><td>CEO</td><td>One small, tested edge becomes the only part of the estate that reads the outside world's formats, so an attack on parsing has one place to land, and nothing new is rented to get there. Every claim about it is re-run by a machine anyone can watch.</td></tr>
   <tr><td>CISO</td><td>The parsing surface shrinks to one edge with a declared shape per door. Every internal message is authenticated and replay-proof before it is read, and bytes in any other format are refused at four bytes. The measurement is on your own kind of bytes, re-run by CI.</td></tr>
   <tr><td>CTO</td><td>One format, one door, one edge, in plain modules with no runtime dependencies. Teams keep writing JSON at the edge; inside, LIGHT is invisible to them.</td></tr>
   <tr><td>CFO</td><td>No per-message gateway between your own systems. The cost case below prices the same traffic through a managed gateway and firewall, at dated public list prices.</td></tr>

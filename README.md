@@ -1,13 +1,23 @@
 # Fall Kit · the shared brain, and the Lego socket
 
-**Newest: https://sjgant80-hub.github.io/fall-kit/core/phase6/** — every node keeps its own books (go-live Phase 6): a
-contribution ledger every node writes, an auditor that re-checks every entry, books anyone can re-derive, the switch off.
+**Live: https://sjgant80-hub.github.io/fall-kit/** — the page explains itself (start here, how it works, the blueprint,
+the paper), shows the real request the kit builds, works out what recycling saves your team, sets a year of the kit
+against a rented assistant seat on sourced figures (`costcase.mjs`), and reads all 100 builds' sockets live.
 
-**Also: https://sjgant80-hub.github.io/fall-kit/core/phase5/** — the living website (go-live Phase 5): a door on raw
-bytes, a mind on the visitor's own machine that can only pick a route, shared immunity, local-first, your own DIGI.
+**Newest: https://sjgant80-hub.github.io/fall-kit/core/phase7/** — client builds (go-live Phase 7): a real client's
+booking engine (wishwood) as an organ of the estate's mesh, and the same engine grown as the client's own organism from a
+seed phrase. 12 of 13 sealed claims held; B3 failed and is kept. **Its fix, Phase 7b, is on the same page:
+https://sjgant80-hub.github.io/fall-kit/core/phase7/#the-bridge** — a bridge node shares on what it adopted; 6 of 6 held.
 
-**Live: https://sjgant80-hub.github.io/fall-kit/** — the page explains itself, shows the real request the kit
-builds, works out what recycling saves your team, and reads all 100 builds' sockets live.
+Every phase of the estate going live, each sealed before its code, each receipt re-derived byte for byte in CI:
+[the foundation](https://sjgant80-hub.github.io/fall-kit/core/) (9 of 9) ·
+[Phase 2](https://sjgant80-hub.github.io/fall-kit/core/phase2/) (13 of 15) ·
+[Phase 3](https://sjgant80-hub.github.io/fall-kit/core/phase3/) (11 of 13; [3b and 3c](https://sjgant80-hub.github.io/fall-kit/core/phase3/#fix)) ·
+[Phase 4](https://sjgant80-hub.github.io/fall-kit/core/phase4/) (8 of 10) ·
+[Phase 5](https://sjgant80-hub.github.io/fall-kit/core/phase5/) (14 of 17; 5b 4 of 6) ·
+[Phase 6](https://sjgant80-hub.github.io/fall-kit/core/phase6/) (9 of 11; [6b](https://sjgant80-hub.github.io/fall-kit/core/phase6/#the-fix) 9 of 9) ·
+[Phase 7](https://sjgant80-hub.github.io/fall-kit/core/phase7/) (12 of 13; [7b](https://sjgant80-hub.github.io/fall-kit/core/phase7/#the-bridge) 6 of 6).
+Every failed claim stays on its receipt with the reason.
 
 Fall Kit is one small script. Put it in a web page and that page gets an AI helper the person using it controls:
 **off** (the default; the page works without AI), a model **inside their own browser** (WebLLM, nothing sent), or
@@ -44,6 +54,27 @@ Phase 3b's receipt is about the node it measured, so re-derive it there:
 **Live: https://sjgant80-hub.github.io/fall-kit/core/phase5/** — Phase 5, a website that thinks at its door: the living website. Every request (its address, a message, a record, a packet) crosses one door on raw bytes before any code uses it (`core/site.mjs`); a small language model on the visitor's own machine (WebLLM, or Ollama) reads what they want and can only pick one of seven routes (`core/mind.mjs`); what the door refuses it remembers and shares with the mesh, where break-it's node refuses it on sight; it calls nothing outside itself until the visitor wakes the mind (`core/egress.mjs`); and it hands a visitor their own DIGI. Seventeen claims sealed first (`core/phase5/claims.json`), every failure kept. Re-run: `node core/phase5/measure.mjs --check`.
 
 **Live: https://sjgant80-hub.github.io/fall-kit/core/phase4/** — Phase 4, it grows what it lacks: a self-model (`core/selfmodel.mjs`) that sees every skill, node and link against what turned out true, finds the gaps and predicts its own next round; and gated growth (`core/growth.mjs`) that grows a specialist for the worst gap and lets it in only if it beats chance and the mesh without it on rows it never saw. Bounded, with a receipt for every step, on five real UCI datasets. Ten claims sealed first (`core/phase4/claims.json`): 8 held, 2 failed and kept (G2: a control grown on shuffled answers still carried signal and got in; G3: a node good on average did no better on the date-ordered work it actually got). Plant it in your browser on the page, or re-run it with `node core/phase4/measure.mjs --check`.
+
+Phase 5b, the fix for M3, is sealed as its own claims (`core/phase5b/claims.json`): 4 of 6 held, B2 and B3 failed and kept. Re-run: `node core/phase5b/measure.mjs --check`.
+
+**Live: https://sjgant80-hub.github.io/fall-kit/core/phase6/** — Phase 6, every node keeps its own books: each node records the work it relied on as signed contribution entries, an auditor re-checks every entry against the holder's own signed answer, the books re-derive from nothing (JSON, a LIGHT vault and the published evidence), a sandbox allocation is exact, and the switch is off. Eleven claims sealed first (`core/phase6/claims.json`): 9 held, C8 (a node's name taken under another key) and C10 (barred words in module code and test data) failed and kept. Re-run: `node core/phase6/measure.mjs --check`.
+
+**Live: https://sjgant80-hub.github.io/fall-kit/core/phase6/#the-fix** — Phase 6b, the fix for C8: a node's name bound to its key at every door (`core/names.mjs`), and books that will not merge into a network without the rule. Nine claims sealed first (`core/phase6b/claims.json`): 9 held. Re-run: `node core/phase6b/measure.mjs --check`.
+
+**Live: https://sjgant80-hub.github.io/fall-kit/core/phase7/** — Phase 7, client builds: Model A puts the client's real booking engine (sjgant80-hub/wishwood, its node in the client's own repo) into the estate's mesh; Model B grows the same engine as the client's own organism from a seed phrase (`core/seed.mjs`); the pilot (break-it's) is the wedge. Thirteen claims sealed first (`core/phase7/claims.json`): 12 held, B3 failed and kept (coupled, immunity stopped at the bridge node). Re-run: `node core/phase7/measure.mjs --check`.
+
+**Live: https://sjgant80-hub.github.io/fall-kit/core/phase7/#the-bridge** — Phase 7b, the fix for B3: `createNode({ relay: true })` keeps every antibody a node adopts and shares it on; receivers re-run it before adopting. Phase 7's three worlds replayed with the desk as a bridge and without. Six claims sealed first (`core/phase7b/claims.json`): 6 held. Re-run: `node core/phase7b/measure.mjs --check`.
+
+## The business case
+
+The page's *For a business* section carries the roles, security and data protection, roll-out, support and the case for
+the board, and a cost case worked out by `costcase.mjs` (mutation-tested) from `basis/basis.json`: sourced figures (ONS,
+DESNZ, the ECB, the vendors' own price pages), copied byte for byte from sovereign-enterprise at the commit
+`basis/SOURCES.json` pins; `node basis/vendor.mjs --check` (in CI) refuses a single changed byte. No price of ours
+appears anywhere: the kit is MIT. Supplied by AI Native Solutions (https://www.ai-nativesolutions.com); support,
+service levels, warranty and liability are agreed per deployment.
+
+Powered by the Konomi architecture, created by Thomas Frumkin.
 
 ## v3.2.0
 
@@ -95,9 +126,13 @@ is off, and your page does its own thing.
 
 ## Proof
 
-- `npm test` — `test.mjs` (the kit under Node), `socket.test.mjs`, `recycle.test.mjs`.
-- CI also checks this repo's own `kard.json` and runs the mutation witness on `socket.mjs` and `recycle.mjs`:
-  every planted bug must be caught.
+- `npm test` — `node --test`: `test.mjs` (the kit under Node), `socket.test.mjs`, `recycle.test.mjs`, `markup.test.mjs`,
+  `costcase.test.mjs`, `page.test.mjs` (the page explains itself, and every number written in its text is its
+  kernel's), and every `core/**/*.test.mjs`.
+- CI also checks this repo's own `kard.json`, checks the cost basis against its source (`node basis/vendor.mjs --check`)
+  and runs the mutation witness (v0.6, every mutant tried) on `socket.mjs`, `recycle.mjs`, `markup.mjs`, `costcase.mjs`
+  and every organ and judge in `core/`: every planted bug must be caught, or be baselined with a written reason in
+  `core/witness.baseline.json`.
 - The `gate` workflow checks the page: scripts parse, no placeholders, no dead links, no committed keys.
 - `node socket-snapshot.mjs` writes `socket-kards.json`: for each build its kard, the commit its site serves, every
   GitHub run on that commit and `verdictOf` them (green only when one succeeded and none failed), and its live status.
