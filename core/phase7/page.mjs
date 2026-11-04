@@ -5,6 +5,7 @@
 // textContent. Nothing here talks to anything but this origin.
 import { judge } from './judge.mjs';
 import { grow } from './tab.mjs';
+import { staffTime } from '../staffcase.mjs';
 
 const $ = (id) => document.getElementById(id);
 const getJson = async (url) => { const r = await fetch(url, { cache: 'no-cache' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); };
@@ -102,7 +103,7 @@ $('own-go').addEventListener('click', async () => {
   btn.disabled = false;
 });
 
-// ── the cost case: staff time, at the UK's legal minimum, from its one sourced figure ──
+// ── the cost case: staff time, at the UK's legal minimum, from its one sourced figure, summed by core/staffcase.mjs ──
 let COST = null;
 async function loadCost() {
   try { COST = await getJson('./costs.json'); cost(); } catch (e) { say('c-out', 'The source could not be loaded: ' + e.message, 'no'); }
@@ -112,8 +113,9 @@ function cost() {
   const int = (id) => { const v = Number($(id).value); return Number.isFinite(v) && v >= 0 ? v : NaN; };
   const hours = int('c-hours'), share = Math.min(int('c-share'), 100);
   if (!Number.isFinite(hours) || !Number.isFinite(share)) { say('c-out', 'Enter hours and a share of 0 to 100.', 'no'); return; }
-  const off = Math.round(hours * share) / 100, pence = Math.round(off * COST.nlwPence);
-  put('c-out', el('p', 'bottom', off + ' staff hours a month come off your people. At the UK\'s legal minimum wage that is ' + (pence / 100).toFixed(2) + ' pounds a month, ' + ((pence * 12) / 100).toFixed(2) + ' pounds a year: a floor, because your own people cost more.'), el('p', 'small dim', 'The sum is hours, times the share, times ' + (COST.nlwPence / 100).toFixed(2) + ' pounds an hour: ' + COST.source.what + ' (' + COST.source.url + ', read ' + COST.source.read + '). The node runs on machines you already have; the code is MIT, no licence fee. A double booking prevented is not counted here.'));
+  const r = staffTime({ hours, share }, COST.nlwPence);
+  if (!r.ok) { say('c-out', r.why, 'no'); return; }
+  put('c-out', el('p', 'bottom', r.hoursOff + ' staff hours a month come off your people. At the UK\'s legal minimum wage that is ' + (r.pencePerMonth / 100).toFixed(2) + ' pounds a month, ' + (r.pencePerYear / 100).toFixed(2) + ' pounds a year: a floor, because your own people cost more.'), el('p', 'small dim', 'The sum is hours, times the share, times ' + (COST.nlwPence / 100).toFixed(2) + ' pounds an hour, worked out by core/staffcase.mjs (mutation-tested): ' + COST.source.what + ' (' + COST.source.url + ', read ' + COST.source.read + '). The node runs on machines you already have; the code is MIT, no licence fee. A double booking prevented is not counted here.'));
 }
 for (const id of ['c-hours', 'c-share']) $(id).addEventListener('input', cost);
 
