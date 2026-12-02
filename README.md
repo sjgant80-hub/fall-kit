@@ -76,6 +76,8 @@ service levels, warranty and liability are agreed per deployment.
 
 Powered by the Konomi architecture, created by Thomas Frumkin.
 
+Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).
+
 ## v3.2.0
 
 - **The mesh speaks LIGHT.** Every message on the same-device mesh is a LIGHT packet signed by this device's own

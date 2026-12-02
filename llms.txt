@@ -40,3 +40,5 @@ https://sjgant80-hub.github.io/fall-kit/core/phase7/ — Phase 7, client builds:
 ## License
 
 MIT. See https://github.com/sjgant80-hub/fall-kit/blob/main/LICENSE.
+
+Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).
